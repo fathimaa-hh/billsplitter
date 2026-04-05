@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Personal Expenses - Fare Share</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <img src="logojava.png" alt="Fare Share" class="logo" />
+      <h2>Personal Expense Tracker</h2>
+      <p id="userMsg" class="note">Loading...</p>
+
+      <!-- ✅ Set Monthly Budget -->
+      <h3 style="margin-top: 15px;">Monthly Budget</h3>
+      <div class="form-wrap">
+        <input type="number" id="budgetInput" class="input-field" placeholder="Set your monthly budget (₹)">
+        <button id="saveBudgetBtn" class="btn">Save Budget</button>
+      </div>
+
+      <!-- ✅ Add Expense -->
+      <h3 style="margin-top: 20px;">Add Personal Expense</h3>
+      <div class="form-wrap">
+        <input type="text" id="expTitle" class="input-field" placeholder="Expense title (e.g., Food, Taxi)">
+        <input type="number" id="expAmount" class="input-field" placeholder="Amount (₹)">
+        <input type="date" id="expDate" class="input-field">
+        <input type="text" id="expCategory" class="input-field" placeholder="Category (optional)">
+        <button id="addExpBtn" class="btn">Add Expense</button>
+      </div>
+
+      <!-- ✅ Overview -->
+      <h3 style="margin-top: 25px;">Monthly Summary</h3>
+      <div class="card-grid">
+        <div class="subcard">
+          <h4>Total Spent</h4>
+          <p id="spentValue">₹ 0</p>
+        </div>
+        <div class="subcard">
+          <h4>Budget</h4>
+          <p id="budgetValue">₹ 0</p>
+        </div>
+        <div class="subcard">
+          <h4>Remaining</h4>
+          <p id="remainingValue">₹ 0</p>
+        </div>
+      </div>
+
+      <!-- ✅ Alert -->
+      <div class="alert" id="budgetAlert" style="display:none;">
+        <strong>Alert:</strong> You have exceeded your monthly budget!
+      </div>
+
+      <!-- ✅ Expense List -->
+      <h3 style="margin-top: 25px;">Recent Expenses</h3>
+      <div id="expList" class="group-list note">No expenses yet.</div>
+
+      <!-- ✅ Navigation -->
+      <div class="quick-links" style="margin-top: 25px;">
+        <a href="dashboard.html" class="btn-outline">🏠 Dashboard</a>
+        <a href="group.html" class="btn-outline">👥 Groups</a>
+        <a href="addbill.html" class="btn-outline">➕ Add Bill</a>
+        <a href="reports.html" class="btn-outline">📊 Reports</a>
+      </div>
+
+      <p class="footer">Track your spending and stay within your budget.</p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="personal.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reports & Analytics - Fare Share</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <img src="logojava.png" alt="Fare Share" class="logo" />
+      <h2>Reports & Analytics</h2>
+      <p id="welcomeMsg" class="note">Loading your expense insights...</p>
+
+      <!-- ✅ Charts Section -->
+      <div class="card-grid">
+        <div class="subcard">
+          <h3>Category Breakdown</h3>
+          <canvas id="categoryChart"></canvas>
+        </div>
+        <div class="subcard">
+          <h3>Monthly Spending Trend</h3>
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- ✅ Table View -->
+      <h3 style="margin-top: 20px;">Expense Details</h3>
+      <table class="data-table" id="expenseTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Title</th>
+            <th>Amount (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Filled dynamically by JS -->
+        </tbody>
+      </table>
+
+      <!-- Navigation -->
+      <div class="quick-links">
+        <a href="dashboard.html" class="btn-outline">🏠 Dashboard</a>
+        <a href="addbill.html" class="btn-outline">➕ Add Bill</a>
+        <a href="personal.html" class="btn-outline">💰 Personal Tracker</a>
+        <a href="settings.html" class="btn-outline">⚙️ Settings</a>
+      </div>
+
+      <button id="logoutBtn" class="btn">Logout</button>
+      <p class="footer">Visualize your spending habits with Fare Share.</p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="reports.js"></script>
+</body>
+</html>

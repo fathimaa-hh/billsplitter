@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Add Bill - Fare Share</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <img src="logojava.png" alt="Fare Share" class="logo" />
+      <h2>Add New Bill</h2>
+      <p id="userMsg" class="note">Loading...</p>
+
+      <!-- ✅ Bill Form -->
+      <div class="form-wrap">
+        <input type="text" id="billTitle" class="input-field" placeholder="Bill Title (e.g., Dinner, Rent)">
+        <input type="number" id="billAmount" class="input-field" placeholder="Amount (₹)">
+        <input type="date" id="billDate" class="input-field">
+        <input type="text" id="billCategory" class="input-field" placeholder="Category (e.g., Food, Rent)">
+
+        <!-- Group selection -->
+        <select id="groupSelect" class="input-field"></select>
+
+        <!-- Split type -->
+        <label class="note">Split Type:</label>
+        <select id="splitType" class="input-field">
+          <option value="equal">Equal Split</option>
+          <option value="custom">Custom Split</option>
+        </select>
+
+        <!-- Custom split box -->
+        <textarea id="customSplitBox" class="input-field" rows="3"
+          placeholder="Enter custom splits as email:amount per line (only if Custom Split selected)"
+          style="display:none;"></textarea>
+
+        <button id="addBillBtn" class="btn">Add Bill</button>
+      </div>
+
+      <!-- ✅ Bills Display -->
+      <h3 style="margin-top: 25px;">Your Recent Bills</h3>
+      <div id="billList" class="group-list note">No bills added yet.</div>
+
+      <!-- ✅ Navigation -->
+      <div class="quick-links" style="margin-top: 25px;">
+        <a href="dashboard.html" class="btn-outline">🏠 Dashboard</a>
+        <a href="group.html" class="btn-outline">👥 Manage Groups</a>
+        <a href="reports.html" class="btn-outline">📊 Reports</a>
+        <a href="settings.html" class="btn-outline">⚙️ Settings</a>
+      </div>
+
+      <p class="footer">Add and split expenses easily among your friends or groups.</p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="addbill.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings - Fare Share</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <img src="logojava.png" alt="Fare Share" class="logo" />
+      <h2>Profile & Settings</h2>
+      <p id="welcomeMsg" class="note">Loading your details...</p>
+
+      <!-- ✅ Profile Form -->
+      <form id="settingsForm" class="form">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter new password">
+
+        <label for="budget">Monthly Budget (₹)</label>
+        <input type="number" id="budget" min="0" required>
+
+        <button type="submit" class="btn">💾 Save Changes</button>
+      </form>
+
+      <!-- ✅ Joined Groups Section -->
+      <h3 style="margin-top:20px;">Your Groups</h3>
+      <ul id="groupList" class="list"></ul>
+
+      <!-- ✅ Navigation -->
+      <div class="quick-links">
+        <a href="dashboard.html" class="btn-outline">🏠 Dashboard</a>
+        <a href="personal.html" class="btn-outline">💰 Personal Tracker</a>
+        <a href="reports.html" class="btn-outline">📊 Reports</a>
+        <a href="group.html" class="btn-outline">👥 Groups</a>
+      </div>
+
+      <!-- ✅ Logout -->
+      <button id="logoutBtn" class="btn" style="margin-top:10px;">🚪 Logout</button>
+      <p class="footer">Manage your Fare Share profile and preferences.</p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

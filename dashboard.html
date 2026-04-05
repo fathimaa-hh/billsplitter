@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - Fare Share</title>
+  <link rel="stylesheet" href="style.css">
+ 
+
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <img src="logojava.png" alt="Fare Share" class="logo" />
+      
+      <h2>Welcome</h2>
+      <p id="welcomeMsg" class="note">Loading...</p>
+
+      <!-- ✅ Monthly Overview Section -->
+      <h3 style="margin-top: 20px;">Monthly Overview</h3>
+      <div class="card-grid">
+        <div class="subcard">
+          <h4>Total Spent</h4>
+          <p>₹ 12,340</p>
+        </div>
+        <div class="subcard">
+          <h4>Budget Remaining</h4>
+          <p>₹ 5,660</p>
+        </div>
+        <div class="subcard">
+          <h4>Upcoming Bills</h4>
+          <ul>
+            <li>Electricity – ₹ 1,200 (20 Oct)</li>
+            <li>Wi-Fi – ₹ 700 (25 Oct)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ✅ Quick Links Section -->
+      <h3 style="margin-top: 20px;">Quick Links</h3>
+      <div class="quick-links">
+        <a href="addbill.html" class="btn-outline">➕ Add Bill</a>
+        <a href="personal.html" class="btn-outline">💰 Personal Tracker</a>
+        <a href="reports.html" class="btn-outline">📊 View Reports</a>
+        <a href="group.html" class="btn-outline">👥 Manage Groups</a>
+        <a href="settings.html" class="btn-outline">⚙️ Settings</a>
+      </div>
+
+
+      <!-- ✅ Alert Section -->
+      <div class="alert" id="budgetAlert">
+        <strong>Alert:</strong> Your spending has reached 80% of your monthly budget!
+      </div>
+
+      <!-- Logout -->
+      <div style="margin-top:12px">
+        <button id="logoutBtn" class="btn">Logout</button>
+      </div>
+      <p class="footer">This is your personalized dashboard summary.</p>
+    </div>
+  </div>
+
+  <script>
+    // 🧾 Display logged-in user info
+    const s = localStorage.getItem('fs_session');
+    if (!s) {
+      window.location = 'login.html';
+    } else {
+      const session = JSON.parse(s);
+      document.getElementById('welcomeMsg').textContent =
+        'Hello, ' + session.name + '! You are logged in with ' + session.email + '.';
+    }
+
+    // ⚠ Simple alert simulation (later link with DB)
+    const spent = 80; // Example: 80% of budget used
+    if (spent >= 80) {
+      document.getElementById('budgetAlert').style.display = 'block';
+    } else {
+      document.getElementById('budgetAlert').style.display = 'none';
+    }
+
+    // Logout button
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('fs_session');
+      window.location = 'login.html';
+    });
+  </script>
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

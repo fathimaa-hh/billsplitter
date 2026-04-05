@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Group Management - Fare Share</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <img src="logojava.png" alt="Fare Share" class="logo" />
+      <h2>Manage Groups</h2>
+      <p id="userMsg" class="note">Loading your groups...</p>
+
+      <!-- ✅ Create New Group -->
+      <h3 style="margin-top: 20px;">Create New Group</h3>
+      <div class="form-wrap">
+        <input type="text" id="groupName" placeholder="Enter group name" class="input-field">
+        <input type="text" id="groupMembers" placeholder="Add members (comma-separated emails)" class="input-field">
+        <button id="createGroupBtn" class="btn">Create Group</button>
+      </div>
+
+      <!-- ✅ List of Groups -->
+      <h3 style="margin-top: 25px;">Your Groups</h3>
+      <div id="groupList" class="group-list note">
+        No groups created yet.
+      </div>
+
+      <!-- ✅ Navigation -->
+      <div class="quick-links" style="margin-top: 25px;">
+        <a href="dashboard.html" class="btn-outline">🏠 Dashboard</a>
+        <a href="addbill.html" class="btn-outline">➕ Add Bill</a>
+        <a href="reports.html" class="btn-outline">📊 Reports</a>
+        <a href="settings.html" class="btn-outline">⚙️ Settings</a>
+      </div>
+
+      <p class="footer">Groups help you manage shared expenses with friends.</p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="group.js"></script>
+</body>
+</html>
